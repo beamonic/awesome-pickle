@@ -1,0 +1,65 @@
+name: "[AGENT] 작업 넘기기"
+description: "피클(또는 사람)이 로컬 코딩 에이전트에게 일을 넘길 때 쓰는 폼입니다. 한 이슈에 일 하나만 넣으세요."
+title: "[AGENT] "
+labels: ["agent"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        한 이슈 = 일 하나. 네 덩어리만 채우면 됩니다.
+        아래 네 칸을 다 채우지 못하면, 받는 쪽이 되물어야 하고 그 순간 인계는 실패합니다.
+
+  - type: input
+    id: one-line
+    attributes:
+      label: 할 일 한 문장
+      description: "'그거' 금지. 한 문장으로 끝내세요."
+      placeholder: "예: 사이트 배포 워크플로가 실패하는 원인을 찾아 고쳐 주세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-words
+    attributes:
+      label: 사용자가 한 말 원문
+      description: 요약하지 말고 그대로 붙여넣으세요. 원문이 있어야 받는 쪽이 의도를 판단할 수 있습니다.
+      render: text
+      placeholder: |
+        "배포가 자꾸 실패한다고? 그거 좀 봐 줘"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 배경과 링크
+      description: 왜 필요한지 1~2줄, 관련 링크·파일·화면·로그.
+      placeholder: |
+        - 대상: https://example.com (배포가 500으로 실패)
+        - 관련 파일: .github/workflows/deploy.yml
+        - 마지막 성공 배포: 커밋 abc1234
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 조건
+      description: 확인 가능한 결과만. "잘 됨"은 완료 조건이 아닙니다.
+      value: |
+        - [ ] 원인을 한 문단으로 설명
+        - [ ] 수정 후 배포가 성공
+        - [ ] 결과를 이 이슈 댓글로 남김 (링크·로그 포함)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: 비밀정보 확인
+      description: 이슈는 레포 권한이 있는 모두에게 보입니다.
+      options:
+        - label: 비밀번호·API 키·토큰·인증번호·카드번호·주민등록번호·개인정보를 넣지 않았습니다.
+          required: true
+        - label: 이슈 하나에 일 하나만 넣었습니다.
+          required: true

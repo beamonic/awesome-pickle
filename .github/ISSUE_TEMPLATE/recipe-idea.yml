@@ -1,0 +1,62 @@
+name: 레시피 제안
+description: "피클로 해 봤는데 쓸 만했던 일을 알려 주세요. 글을 못 쓰셔도 됩니다."
+title: "[레시피 제안] "
+labels: ["recipe idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        완벽한 글이 아니어도 됩니다. **무엇을, 어떤 순서로 했고, 무엇이 남았는지**만 있으면 정리해서 올립니다.
+        개인정보(이름·번호·계좌·주소·회사명·예약번호)는 적지 마세요.
+
+  - type: input
+    id: title
+    attributes:
+      label: 한 줄 제목
+      placeholder: "예: 택배 배송지 변경을 자동으로 확인하기"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일을 하나요
+      description: 어떤 상황에서, 무엇을 시키면, 무엇이 남는지.
+      placeholder: |
+        상황: 택배가 오는 날 집에 없을 때가 많음
+        시키는 일: 배송 조회해서 도착 예정 시간이 바뀌면 알려 주고, 가능하면 배송지 변경
+        남는 것: 헛걸음 0회
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 순서 (아는 만큼만)
+      description: 어디서 막히는지, 어떤 단계에서 본인인증이 나오는지 적어 주시면 큰 도움이 됩니다.
+      placeholder: |
+        1. 운송장 번호로 조회
+        2. 배송지 변경 가능 시간 확인 (보통 배송 전날까지)
+        3. 변경 신청 — 여기서 본인인증이 나옴
+    validations:
+      required: false
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 실제로 쓴 프롬프트 (있으면)
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 확인
+      options:
+        - label: 제가 직접 해 본 일입니다.
+          required: true
+        - label: 개인정보를 넣지 않았습니다.
+          required: true
+        - label: 돈이 나가거나 남에게 연락이 가는 단계가 있으면 본문에 적었습니다.
+          required: true

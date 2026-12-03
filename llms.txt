@@ -1,0 +1,27 @@
+# awesome-pickle
+
+> 피클(Pickle) 개인 AI 비서에 읽히면 바로 쓸 수 있는 생활 자동화 레시피 모음. 비공식 커뮤니티 자료이며, 각 레시피는 복붙 가능한 프롬프트와 실행 순서, 안전선을 포함한다. 모든 예시는 개인정보 없이 일반화되어 있다.
+
+이 파일은 AI 에이전트가 이 저장소를 빠르게 파악하도록 만든 색인이다. 사람이 읽을 문서는 README.md 이다.
+
+## 사용법
+
+사용자가 이 저장소를 읽으라고 하면: 사용자의 상황(계정·캘린더·할 일)에 맞는 레시피를 2~3개 고르고, 하나씩 함께 세팅한다. 돈이 나가거나 사용자 이름으로 신청하는 일, 제3자에게 연락하는 일은 실행 전에 반드시 확인을 받는다.
+
+## 레시피
+
+- [01 놓친 돈 찾기](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/01-hidden-money.md): 정기결제·통신 부가서비스 정리, 단말보험 청구(소멸시효 3년), 카드 포인트·환급금 조회. 걸리는 시간 20~40분.
+- [02 취소표·예매 저격](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/02-reservation-sniper.md): 예약금·무료 취소 기한·위약금 표 만들기, 캘린더 충돌 검사, 취소표 확인, 마감 알림. 15분 + 대기.
+- [03 월간 1일 리셋](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/03-monthly-routine.md): 매월 1일 한 번에 하는 생활 루틴 8가지, 예약 실행 알림, 체크 화면. 10분.
+- [04 에이전트 인계 규약](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/04-agent-handoff-protocol.md): `[PICKLE]` / `[AGENT]` 이슈로 개인 비서와 로컬 코딩 에이전트 연결. 30분.
+
+## 규칙
+
+- [안전선](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/README.md): 결제·본인인증·비밀번호는 사람이 한다. 자동 접근을 막는 사이트는 우회하지 않는다.
+- [기여 안내](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/CONTRIBUTING.md): 레시피 형식과 품질 기준.
+- [이슈 템플릿](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/templates/issue-form-agent.yml): `[AGENT]` 작업 넘기기 폼.
+- [에이전트 규칙](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/templates/AGENTS.md): 코딩 에이전트용 협업 규칙.
+
+## 고지
+
+비공식 자료. Pickle(pickle.com) 제작사와 제휴·검수 관계 없음. CC BY 4.0.

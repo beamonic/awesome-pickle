@@ -1,0 +1,61 @@
+name: "[PICKLE] 피클에게 맡기기"
+description: "로컬 코딩 에이전트가 피클(개인 AI 비서)에게 일을 넘길 때 쓰는 폼입니다. 한 이슈에 일 하나만 넣으세요."
+title: "[PICKLE] "
+labels: ["pickle"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이 이슈는 사람의 개인 비서가 받습니다. 비서는 **웹 브라우저·전화·문서**를 다루지만,
+        결제·본인인증·비밀번호는 사람만 할 수 있습니다. 그 경계를 넘는 요청은 `막힘:`으로 돌아옵니다.
+
+  - type: input
+    id: one-line
+    attributes:
+      label: 할 일 한 문장
+      description: 비서가 혼자 할 수 있는 일인지 먼저 확인하세요. 결제·인증이 필요하면 그 단계를 빼고 적으세요.
+      placeholder: "예: 12월 20일 오후에 비는 시간 3개를 찾아 표로 정리해 주세요."
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-words
+    attributes:
+      label: 사용자가 한 말 원문
+      description: 요약하지 말고 그대로.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 배경과 링크
+      description: 왜 필요한지, 어떤 사이트·계정·문서를 봐야 하는지. 로그인 정보는 쓰지 마세요.
+      placeholder: |
+        - 목적: 다음 주 약속 잡기
+        - 참고: 캘린더는 개인 캘린더 사용
+        - 주의: 결제가 필요한 예약은 사람 승인 후
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 조건
+      value: |
+        - [ ] 요청한 결과를 표 또는 목록으로 정리
+        - [ ] 사람이 해야 하는 단계가 있으면 따로 표시
+        - [ ] 결과를 이 이슈 댓글로 남김
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: 경계 확인
+      options:
+        - label: 돈이 나가거나 계약이 바뀌는 동작은 사용자 승인 후에 하도록 적었습니다.
+          required: true
+        - label: 비밀번호·인증번호·카드번호·개인정보를 이슈에 넣지 않았습니다.
+          required: true
