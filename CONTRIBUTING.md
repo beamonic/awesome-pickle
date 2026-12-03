@@ -33,7 +33,7 @@ recipes/NN-slug.md        # 예: recipes/05-delivery-customs.md
 ---
 title: 한글 제목 — 부제
 slug: file-name-without-number
-category: money | taste | routine | agent | home | health | work
+category: money | taste | routine | agent | home | health | work | contact | admin | computer | security
 effort: 20~40분
 needs: [필요한 것, 두세 개]
 payoff: 남는 것 한 줄

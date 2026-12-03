@@ -5,7 +5,7 @@
 <h1 align="center">🥒 awesome-pickle</h1>
 
 <p align="center">
-  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 4가지.</b><br>
+  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 8가지.</b><br>
   복붙해서 쓰는 레시피 · 프롬프트 · 이슈 템플릿<br>
   <sub>Copy-paste recipes that make your Pickle AI assistant useful today.</sub>
 </p>
@@ -43,6 +43,33 @@
 
 ---
 
+## 목차
+
+- [10초 사용법](#10초-사용법)
+- [최근 추가](#최근-추가)
+- [레시피 8개](#레시피-8개)
+- [지금 막히는 사이트](#지금-막히는-사이트)
+- [모든 레시피에 깔린 안전선](#모든-레시피에-깔린-안전선)
+- [직접 만든 레시피를 올려 주세요](#직접-만든-레시피를-올려-주세요)
+- [English](#english)
+
+---
+
+## 최근 추가
+
+**v1.1.0 — 2026-12-04** · 레시피 4개 → **8개**
+
+| # | 새 레시피 | 한 줄 |
+|---|---|---|
+| [05](recipes/05-phone-calls.md) | ☎️ 전화하기 싫어서 미뤄 둔 일 | 병원·정비소·예약·고객센터 전화를 대신 걸고, 통화록을 남깁니다 |
+| [06](recipes/06-documents.md) | 🏛️ 서류 한 번에 | 등본·소득금액증명·자격득실확인서를 한 번에 뽑고 만료 전에 알림 |
+| [07](recipes/07-pc-control.md) | 🧑‍💻 내 PC를 피클 손에 | 비공개 레포 + self-hosted runner로 **허용된 명령만** 실행 |
+| [08](recipes/08-security-lockdown.md) | 🔐 권한 잠그기 10분 점검 | 연결·공개 범위·기억·결제를 10분에 확인 |
+
+05·06은 한국 사용자 후기에서 가장 반응이 좋았던 **전화**와 **서류**입니다. 07·08은 편의보다 **경계**를 다루는 편이라, 피클을 이미 쓰고 있는 사람에게 먼저 필요합니다.
+
+---
+
 ## 왜 이 레포인가
 
 피클은 채팅으로 일을 맡기는 개인 AI 비서입니다. 브라우저를 열고, 전화를 걸고, 서류를 만들고, 정해진 시각에 혼자 돌아옵니다. 문제는 **뭘 맡길 수 있는지 아무도 안 알려 준다**는 것입니다. 그래서 대부분은 "오늘 날씨"와 "이거 요약해 줘"에서 멈춥니다.
@@ -63,7 +90,7 @@
 
 ---
 
-## 레시피 4개
+## 레시피 8개
 
 | # | 레시피 | 걸리는 시간 | 준비물 | 남는 것 |
 |---|---|---|---|---|
@@ -71,6 +98,10 @@
 | [02](recipes/02-reservation-sniper.md) | 🍽️ **취소표·예매 저격** — 취향과 캘린더에 맞춰 잡고, 위약금 0으로 정리 | 15분 + 대기 | 캘린더, 예매처 계정 | 중복 예약 0, 놓친 취소표 0 |
 | [03](recipes/03-monthly-routine.md) | 🗓️ **월간 1일 리셋** — ADHD 친화 8가지 루틴 + 체크 화면 | 10분 | 없음 | 매달 잊지 않는 8가지 |
 | [04](recipes/04-agent-handoff-protocol.md) | 🤖 **에이전트 인계 규약** — 피클 ↔ 로컬 코딩 에이전트 | 30분 | GitHub 레포 하나 | 이슈 하나로 끝나는 인계 |
+| [05](recipes/05-phone-calls.md) | ☎️ **전화하기 싫어서 미뤄 둔 일** — 병원·정비소·예약·고객센터 | 20~30분 (1~3건) | 번호·운영시간, 용건, 대안 하나 | 미뤄 둔 전화 완료 + 통화록 |
+| [06](recipes/06-documents.md) | 🏛️ **서류 한 번에** — 정부24·홈택스·건강보험 | 20~40분 (2~4종) | 본인인증 수단, 제출 서류 목록 | 서류 PDF + 만료 전 알림 |
+| [07](recipes/07-pc-control.md) | 🧑‍💻 **내 PC를 피클 손에** — 비공개 레포 + self-hosted runner | 40~60분 | 켜 두는 맥·PC, 비공개 레포 | 허용된 명령만 실행되는 창구 |
+| [08](recipes/08-security-lockdown.md) | 🔐 **권한 잠그기 10분 점검** — 연결·공개 범위·기억·결제 | 10분 | 피클 앱 | 넘긴 권한 목록 + 재점검 |
 
 ### 💰 01. 놓친 돈 찾기
 
@@ -104,6 +135,55 @@
 
 → [레시피 열기](recipes/04-agent-handoff-protocol.md)
 
+### ☎️ 05. 전화하기 싫어서 미뤄 둔 일
+
+병원 예약 변경, 정비소, 식당 대기, 카드사 문의 — 전화 한 통 때문에 일주일 미루는 일을 대신 겁니다. 걸기 전에 "누구에게 무엇을 어디까지" 승인받고, 통화 첫머리에 AI 비서임을 밝히고, 상대가 거부하면 **다시 걸지 않습니다.** 끝나면 "들은 내용"과 "확인한 내용"을 나눠 통화록을 남깁니다.
+
+**이런 사람에게:** 전화를 걸어야 하는데 번호만 보고 있다가 하루가 지나가는 사람.
+
+→ [레시피 열기](recipes/05-phone-calls.md)
+
+### 🏛️ 06. 서류 한 번에
+
+주민등록등본, 소득금액증명, 건강보험 자격득실확인서를 사이트 세 개 대신 한 번에. 발급 화면까지는 피클이 찾아가고, **간편인증·인증서·카드 결제에서 멈춰** 사용자를 부릅니다. 발급 뒤에는 파일명 규칙과 유효기간(제출 마감일)을 캘린더에 넣습니다.
+
+**이런 사람에게:** 대출·이사·회사 제출 서류를 매번 새로 찾고, 뽑아 둔 파일을 못 찾는 사람.
+
+→ [레시피 열기](recipes/06-documents.md)
+
+### 🧑‍💻 07. 내 PC를 피클 손에
+
+폰에서 이슈에 `/run status` 한 줄을 남기면 집 맥이 대신 실행합니다. 비공개 레포 + self-hosted runner를 쓰되, **명령은 다섯 개만** — 상태·로그·빌드·재시작·스크린샷. 삭제·권한 변경·배포·키체인 접근은 **명령 자체를 만들지 않습니다**.
+
+**이런 사람에게:** 외출 중에 집 PC나 서버 상태를 봐야 하는데 원격 접속을 열어 두기는 찜찜한 사람.
+
+→ [레시피 열기](recipes/07-pc-control.md)
+
+### 🔐 08. 권한 잠그기 10분 점검
+
+연결 전수 점검, 접근 유지 기간, 결제 수단, 공개 범위 네 단계, 사람별 단계, 기억 정리, 학습 설정, 활동 확인. 여덟 항목 10분이면 "내가 무엇을 넘겼는지"가 표로 남습니다.
+
+**이런 사람에게:** 카드·메일·주소록을 연결할까 망설이는 사람, 이미 연결하고도 뭘 넘겼는지 모르는 사람.
+
+→ [레시피 열기](recipes/08-security-lockdown.md)
+
+---
+
+## 지금 막히는 사이트
+
+레시피가 아무리 좋아도, 사이트가 자동 접근을 막으면 **거기서 멈추는 것이 맞습니다.** 2026-12-04 기준으로 보도된 내용을 정리했습니다. 실제 동작은 시점과 계정에 따라 다르니, 실행 전에 그 사이트의 약관을 확인하세요.
+
+| 사이트 | 제한 | 이 레포에서의 처리 |
+|---|---|---|
+| **쿠팡** | AI·봇·크롤러 접속을 **사전 서면 승인제**로. 2026-12-04 시행 (보도) | 쇼핑 대행 레시피를 만들지 않음. 필요하면 앱에서 직접 |
+| **네이버** | 고객센터 AI 콜 제한 (자기 신고 기반, 보도) | 05에서 시도하지 않고 1:1 문의로 안내 |
+| **KT·SKT** | 해지·명의변경·요금제 변경 같은 **계정 단위 업무는 AI 대리 불가**, 본인 회선 콜백 필요 (보도) | 05에서 처음부터 본인이. 단순 문의만 맡김 |
+| **코레일(KTX)** | 예매 조회·자동화 차단 사례 보고 | 조회는 앱에서 직접 |
+
+> 출처: 연합뉴스(2026-11-30, 쿠팡 AI 접근 승인제), [Korea Herald(2026-12-03)](https://www.koreaherald.com/article/10958329) (네이버·통신사 AI 제한). 보도 내용이며, 이 레포가 해당 서비스와 직접 확인한 것은 아닙니다.
+
+**원칙은 하나입니다.** 차단을 우회하지 않습니다. 우회해서 얻는 한 번의 편의보다, 계정이 잠기는 비용이 큽니다.
+
 ---
 
 ## 모든 레시피에 깔린 안전선
@@ -134,12 +214,13 @@
 
 **지금 비어 있는 자리** — 아래 중 하나라도 해 보셨다면 그게 다음 레시피입니다.
 
-- 📦 택배·통관 — 배송지 변경, 관부가세, 반송
-- 🏥 병원·검진 — 예약, 검사 전 준비물, 결과 확인
-- 🧾 세금·환급 — 연말정산 빠뜨린 공제, 종합소득세
-- 🚚 이사 — 전입신고, 주소 일괄 변경, 공과금 정산
+- 📦 택배·통관 — 배송지 변경, 관부가세, 반송 (쿠팡 자동화가 막힌 뒤로는 **사람이 하는 순서**를 정리하는 쪽)
+- 🏥 병원·검진 — 검사 전 준비물, 결과 확인, 다음 검진 주기
+- ✈️ 여행 한 장 — 항공·숙소·현지 예약·서류·예산을 한 표로
+- 🚚 이사 — 전입신고, 주소 일괄 변경, 공과금 정산 (서류 발급은 06이 다룹니다)
 - 🐕 반려동물 — 접종 일정, 보험, 병원 기록
 - 🚗 차량 — 정비 주기, 보험 갱신, 과태료
+- 💼 1인 사업 운영 — 견적 비교, 발행 일정, 세금 서류
 
 ---
 
@@ -160,6 +241,10 @@ Ask before anything that spends money, files something in my name, or contacts a
 - `02-reservation-sniper` — build a table of deposits, free-cancellation deadlines and penalties; watch for released slots; never pay a no-show fee again.
 - `03-monthly-routine` — eight once-a-month household chores on one trigger, a recurring reminder, and a tiny check-off screen that resets every month.
 - `04-agent-handoff-protocol` — a two-label GitHub issue protocol that connects Pickle to a local coding agent, with issue-form templates.
+- `05-phone-calls` — the calls you keep postponing (clinic, repair shop, reservations, customer service): approve the script, disclose the assistant, never retry after a refusal, keep a call record.
+- `06-documents` — Korean civil documents in one pass (resident register, income certificate, health-insurance eligibility) with a file-naming rule and expiry reminders.
+- `07-pc-control` — a private repo plus a self-hosted GitHub Actions runner, with a five-verb allowlist so only `status`, `logs`, `build`, `restart`, and `shot` can ever run.
+- `08-security-lockdown` — a ten-minute permission audit: connections, access period, payment methods, sharing levels, memories, training switch, activity log.
 
 Every recipe is written for a Korean context (telecom add-ons, Korean insurers, reservation platforms), but the prompts and the protocol in `04` are language-agnostic. Contributions in English are welcome too.
 

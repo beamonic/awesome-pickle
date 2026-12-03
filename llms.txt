@@ -14,10 +14,15 @@
 - [02 취소표·예매 저격](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/02-reservation-sniper.md): 예약금·무료 취소 기한·위약금 표 만들기, 캘린더 충돌 검사, 취소표 확인, 마감 알림. 15분 + 대기.
 - [03 월간 1일 리셋](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/03-monthly-routine.md): 매월 1일 한 번에 하는 생활 루틴 8가지, 예약 실행 알림, 체크 화면. 10분.
 - [04 에이전트 인계 규약](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/04-agent-handoff-protocol.md): `[PICKLE]` / `[AGENT]` 이슈로 개인 비서와 로컬 코딩 에이전트 연결. 30분.
+- [05 전화하기 싫어서 미뤄 둔 일](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/05-phone-calls.md): 병원·정비소·예약·고객센터 전화 대행. 발신 전 승인 카드, AI 고지, 거부 시 재시도 금지, 통화록 보관. 20~30분.
+- [06 서류 한 번에](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/06-documents.md): 정부24·홈택스·건강보험 서류 발급, 파일명 규칙, 유효기간 캘린더. 20~40분.
+- [07 내 PC를 피클 손에](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/07-pc-control.md): 비공개 레포 + self-hosted runner, 명령 화이트리스트 다섯 개. 40~60분.
+- [08 권한 잠그기 10분 점검](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/08-security-lockdown.md): 연결·접근 기간·결제·공개 범위·기억·학습 설정 점검. 10분.
 
 ## 규칙
 
 - [안전선](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/README.md): 결제·본인인증·비밀번호는 사람이 한다. 자동 접근을 막는 사이트는 우회하지 않는다.
+- [지금 막히는 사이트](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/README.md#지금-막히는-사이트): 쿠팡·네이버·KT·SKT·코레일의 AI 접근 제한(2026-12-04 보도 기준).
 - [기여 안내](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/CONTRIBUTING.md): 레시피 형식과 품질 기준.
 - [이슈 템플릿](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/templates/issue-form-agent.yml): `[AGENT]` 작업 넘기기 폼.
 - [에이전트 규칙](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/templates/AGENTS.md): 코딩 에이전트용 협업 규칙.
