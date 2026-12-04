@@ -5,7 +5,7 @@
 <h1 align="center">🥒 awesome-pickle</h1>
 
 <p align="center">
-  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 8가지.</b><br>
+  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 9가지.</b><br>
   복붙해서 쓰는 레시피 · 프롬프트 · 이슈 템플릿<br>
   <sub>Copy-paste recipes that make your Pickle AI assistant useful today.</sub>
 </p>
@@ -47,7 +47,7 @@
 
 - [10초 사용법](#10초-사용법)
 - [최근 추가](#최근-추가)
-- [레시피 8개](#레시피-8개)
+- [레시피 9개](#레시피-9개)
 - [지금 막히는 사이트](#지금-막히는-사이트)
 - [모든 레시피에 깔린 안전선](#모든-레시피에-깔린-안전선)
 - [직접 만든 레시피를 올려 주세요](#직접-만든-레시피를-올려-주세요)
@@ -56,6 +56,14 @@
 ---
 
 ## 최근 추가
+
+**v1.2.0 — 2026-12-04** · 레시피 8개 → **9개**
+
+| # | 새 레시피 | 한 줄 |
+|---|---|---|
+| [09](recipes/09-miniapp-web-mirroring.md) | 🌐 미니앱 & 웹 앱 실시간 미러링 | 피클 미니앱과 웹에 배포한 앱이 **같은 데이터**를 읽고 씁니다 |
+
+09는 피클 미니앱을 "웹에 배포한 앱의 복제본"으로 쓰려는 사람을 위한 레시피입니다. 미니앱이 실제로 무엇을 할 수 있고 무엇이 막혀 있는지(외부 CDN·외부 API 직접 호출 불가, 요청당 10초 · 192 KB, 요청마다 새로 뜨는 백엔드)를 먼저 정리하고, 데이터의 원본을 외부 웹 API(Cloudflare Workers + D1, Supabase 등)에 두어 양쪽이 같은 상태를 보게 만드는 두 가지 패턴을 다룹니다.
 
 **v1.1.0 — 2026-12-04** · 레시피 4개 → **8개**
 
@@ -90,7 +98,7 @@
 
 ---
 
-## 레시피 8개
+## 레시피 9개
 
 | # | 레시피 | 걸리는 시간 | 준비물 | 남는 것 |
 |---|---|---|---|---|
@@ -102,6 +110,7 @@
 | [06](recipes/06-documents.md) | 🏛️ **서류 한 번에** — 정부24·홈택스·건강보험 | 20~40분 (2~4종) | 본인인증 수단, 제출 서류 목록 | 서류 PDF + 만료 전 알림 |
 | [07](recipes/07-pc-control.md) | 🧑‍💻 **내 PC를 피클 손에** — 비공개 레포 + self-hosted runner | 40~60분 | 켜 두는 맥·PC, 비공개 레포 | 허용된 명령만 실행되는 창구 |
 | [08](recipes/08-security-lockdown.md) | 🔐 **권한 잠그기 10분 점검** — 연결·공개 범위·기억·결제 | 10분 | 피클 앱 | 넘긴 권한 목록 + 재점검 |
+| [09](recipes/09-miniapp-web-mirroring.md) | 🌐 **미니앱 ↔ 웹 앱 미러링** — 같은 화면, 같은 데이터 | 30~60분 (처음엔 2~3시간) | 외부 웹 API 하나, 쓰기 토큰 | 웹·폰이 같이 쓰는 원본 하나 |
 
 ### 💰 01. 놓친 돈 찾기
 
@@ -166,6 +175,14 @@
 **이런 사람에게:** 카드·메일·주소록을 연결할까 망설이는 사람, 이미 연결하고도 뭘 넘겼는지 모르는 사람.
 
 → [레시피 열기](recipes/08-security-lockdown.md)
+
+### 🌐 09. 미니앱 ↔ 웹 앱 미러링
+
+피클 미니앱은 인터넷이 끊긴 작은 웹사이트입니다. 그래서 미니앱 페이지는 웹 앱을 그대로 띄우지 못하고, 외부 API도 직접 부르지 못합니다. 대신 **백엔드(`app.py`)는 밖으로 나갈 수 있다**는 점을 씁니다. 데이터의 원본을 외부 웹 DB/API에 두고, 미니앱 백엔드가 그 API를 읽고 쓰는 창구가 되면 웹과 폰이 같은 상태를 봅니다.
+
+**이런 사람에게:** 웹에 이미 서비스 중인 앱이 있고, 폰에서는 피클 미니앱으로 같은 것을 보고 싶은 사람. 또는 같은 체크리스트를 웹과 폰에서 같이 쓰려는 사람.
+
+→ [레시피 열기](recipes/09-miniapp-web-mirroring.md)
 
 ---
 
@@ -245,6 +262,7 @@ Ask before anything that spends money, files something in my name, or contacts a
 - `06-documents` — Korean civil documents in one pass (resident register, income certificate, health-insurance eligibility) with a file-naming rule and expiry reminders.
 - `07-pc-control` — a private repo plus a self-hosted GitHub Actions runner, with a five-verb allowlist so only `status`, `logs`, `build`, `restart`, and `shot` can ever run.
 - `08-security-lockdown` — a ten-minute permission audit: connections, access period, payment methods, sharing levels, memories, training switch, activity log.
+- `09-miniapp-web-mirroring` — what a Pickle mini-app can and cannot do (offline page, 10-second and 192 KB request limits, per-request backend), and two patterns for keeping a mini-app and a deployed web app on the same data: an external API as the single source of truth, or the same page auto-deployed to Cloudflare Pages.
 
 Every recipe is written for a Korean context (telecom add-ons, Korean insurers, reservation platforms), but the prompts and the protocol in `04` are language-agnostic. Contributions in English are welcome too.
 

@@ -18,6 +18,7 @@
 - [06 서류 한 번에](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/06-documents.md): 정부24·홈택스·건강보험 서류 발급, 파일명 규칙, 유효기간 캘린더. 20~40분.
 - [07 내 PC를 피클 손에](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/07-pc-control.md): 비공개 레포 + self-hosted runner, 명령 화이트리스트 다섯 개. 40~60분.
 - [08 권한 잠그기 10분 점검](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/08-security-lockdown.md): 연결·접근 기간·결제·공개 범위·기억·학습 설정 점검. 10분.
+- [09 미니앱 & 웹 앱 실시간 미러링](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/recipes/09-miniapp-web-mirroring.md): 피클 미니앱 스펙(정적 페이지·외부 네트워크 차단·Flask 백엔드·10초/192KB·요청 단위 실행)과, 외부 웹 API를 원본으로 두는 데이터 미러링(패턴 A) · 같은 페이지의 웹 자동 배포(패턴 B). 30~60분.
 
 ## 규칙
 
