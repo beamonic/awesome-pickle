@@ -5,7 +5,7 @@
 <h1 align="center">🥒 awesome-pickle</h1>
 
 <p align="center">
-  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 9가지.</b><br>
+  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 11가지.</b><br>
   복붙해서 쓰는 레시피 · 프롬프트 · 이슈 템플릿<br>
   <sub>Copy-paste recipes that make your Pickle AI assistant useful today.</sub>
 </p>
@@ -47,7 +47,7 @@
 
 - [10초 사용법](#10초-사용법)
 - [최근 추가](#최근-추가)
-- [레시피 9개](#레시피-9개)
+- [레시피 11개](#레시피-11개)
 - [지금 막히는 사이트](#지금-막히는-사이트)
 - [모든 레시피에 깔린 안전선](#모든-레시피에-깔린-안전선)
 - [직접 만든 레시피를 올려 주세요](#직접-만든-레시피를-올려-주세요)
@@ -56,6 +56,15 @@
 ---
 
 ## 최근 추가
+
+**v1.3.0 — 2026-12-05** · 레시피 9개 → **11개**
+
+| # | 새 레시피 | 한 줄 |
+|---|---|---|
+| [10](recipes/10-multi-agent-board.md) | 🧩 멀티 에이전트 작업 보드 | 피클·로컬 에이전트·사람이 **역할·계정·DB를 나눠** 같은 보드에서 일합니다 |
+| [11](recipes/11-qa-tester-and-api.md) | 🧪 1호 QA 테스터 & API 초안 | 내 서비스에 피클이 **첫 가입자**로 들어가 가입·API 호출까지 해 보고 리포트를 남깁니다 |
+
+10은 04의 확장입니다. 04가 "이슈 하나로 인계하는 형식"이라면, 10은 **에이전트가 둘 이상**일 때 역할이 겹치지 않게 보드·계정·데이터베이스를 나누는 구조입니다. 11은 반대 방향 — 피클을 **내가 만든 서비스의 첫 사용자**로 씁니다. 만든 사람이 못 보는 빈 화면·에러 문구·API 문서의 어긋남을 재현 단계까지 붙여 받습니다.
 
 **v1.2.0 — 2026-12-04** · 레시피 8개 → **9개**
 
@@ -98,7 +107,7 @@
 
 ---
 
-## 레시피 9개
+## 레시피 11개
 
 | # | 레시피 | 걸리는 시간 | 준비물 | 남는 것 |
 |---|---|---|---|---|
@@ -111,6 +120,8 @@
 | [07](recipes/07-pc-control.md) | 🧑‍💻 **내 PC를 피클 손에** — 비공개 레포 + self-hosted runner | 40~60분 | 켜 두는 맥·PC, 비공개 레포 | 허용된 명령만 실행되는 창구 |
 | [08](recipes/08-security-lockdown.md) | 🔐 **권한 잠그기 10분 점검** — 연결·공개 범위·기억·결제 | 10분 | 피클 앱 | 넘긴 권한 목록 + 재점검 |
 | [09](recipes/09-miniapp-web-mirroring.md) | 🌐 **미니앱 ↔ 웹 앱 미러링** — 같은 화면, 같은 데이터 | 30~60분 (처음엔 2~3시간) | 외부 웹 API 하나, 쓰기 토큰 | 웹·폰이 같이 쓰는 원본 하나 |
+| [10](recipes/10-multi-agent-board.md) | 🧩 **멀티 에이전트 작업 보드** — 피클 + 로컬 에이전트 팀, 계정 분리 | 40~60분 | 비공개 레포, 로컬 에이전트 1~2개 | 역할이 겹치지 않는 보드 + 최소 권한 계정표 |
+| [11](recipes/11-qa-tester-and-api.md) | 🧪 **1호 QA 테스터 & API 초안** — 내 서비스에 피클을 첫 유저로 | 30~50분 | 스테이징 주소, 테스트 계정·키 | 첫 사용자 리포트 + 복붙 API 예제 |
 
 ### 💰 01. 놓친 돈 찾기
 
@@ -184,22 +195,49 @@
 
 → [레시피 열기](recipes/09-miniapp-web-mirroring.md)
 
+### 🧩 10. 멀티 에이전트 작업 보드
+
+피클이 하나, 로컬 에이전트가 둘이 되면 같은 카드를 둘이 집고, 권한이 한 덩어리로 뭉치고, 데이터의 원본이 둘이 됩니다. 역할표(하는 일 / 보는 것 / 쓰는 것 / **하지 않는 것**)를 먼저 만들고, 이슈 + Projects 보드에 상태 여섯 개와 "에이전트당 진행 중 1개"를 겁니다. 계정은 **1인 1계정** — 피클 전용 메일 주소, GitHub은 레포 하나에 Write, Cloudflare는 Worker 하나에 Editor, Supabase는 Developer, 조직 Owner·Admin·청구는 어디에도 주지 않습니다. 미니앱 SQLite(프로토타입)와 Workers + D1(상용 원본)의 경계는 그림으로 그려 두고, **DB는 공유하지 않습니다.**
+
+**이런 사람에게:** 맥에서 코딩 에이전트를 돌리면서 폰의 피클에게도 일을 맡기고, 어느 쪽이 뭘 했는지 잃어버린 적 있는 사람.
+
+→ [레시피 열기](recipes/10-multi-agent-board.md)
+
+### 🧪 11. 1호 QA 테스터 & API 초안
+
+내가 만든 서비스에 피클을 첫 가입자로 들여보냅니다. 로그아웃 상태에서 랜딩 → 가입 → 메일 인증 → 첫 화면까지 **단계별 시간과 막힌 곳**을 표로 남기고, 핵심 흐름을 화면 네 상태(빈·정상·실패·권한 없음)로 점검합니다. 이어서 API를 **실제로 호출해서** 성공·에러 응답·재시도 중복을 확인하고, README에 바로 붙일 `curl`·`fetch`·Python 예제를 씁니다. 버그는 재현 단계·기대·실제·환경·증거가 있는 이슈로. 키는 테스트 전용·최소 스코프·만료일을 지키고 금고에만 두며, 대화·이슈·스크린샷에는 값을 남기지 않습니다.
+
+**이런 사람에게:** 첫 사용자를 기다리는 중이고, 빈 화면·에러 문구·API 문서가 실제와 맞는지 확인할 사람이 없는 사람.
+
+→ [레시피 열기](recipes/11-qa-tester-and-api.md)
+
 ---
 
 ## 지금 막히는 사이트
 
-레시피가 아무리 좋아도, 사이트가 자동 접근을 막으면 **거기서 멈추는 것이 맞습니다.** 2026-12-04 기준으로 보도된 내용을 정리했습니다. 실제 동작은 시점과 계정에 따라 다르니, 실행 전에 그 사이트의 약관을 확인하세요.
+레시피가 아무리 좋아도, 사이트가 자동 접근을 막으면 **거기서 멈추는 것이 맞습니다.** 2026-12-05 기준으로 확인된 내용을 정리했습니다. 실제 동작은 시점과 계정에 따라 다르니, 실행 전에 그 사이트의 약관을 확인하세요.
 
 | 사이트 | 제한 | 이 레포에서의 처리 |
 |---|---|---|
-| **쿠팡** | AI·봇·크롤러 접속을 **사전 서면 승인제**로. 2026-12-04 시행 (보도) | 쇼핑 대행 레시피를 만들지 않음. 필요하면 앱에서 직접 |
+| **쿠팡** | AI·봇·크롤러의 **접속 단계부터** 사전 서면 승인제. 접근 통제 우회·신원 은폐도 금지. 2026-12-04 시행 | 쇼핑 대행 레시피를 만들지 않음. 화면 핸드오버로 통과시키지도 않고, 사람이 앱에서 직접 |
+| **Cloudflare Turnstile · 관리형 챌린지** | 자동 브라우저에 "사람인지 확인" 버튼이 뜸 | 사람이 **라이브 화면에서 한 번** 눌러 통과하고, 그 화면에서 이어서 (토큰은 5분·1회용) |
 | **네이버** | 고객센터 AI 콜 제한 (자기 신고 기반, 보도) | 05에서 시도하지 않고 1:1 문의로 안내 |
 | **KT·SKT** | 해지·명의변경·요금제 변경 같은 **계정 단위 업무는 AI 대리 불가**, 본인 회선 콜백 필요 (보도) | 05에서 처음부터 본인이. 단순 문의만 맡김 |
 | **코레일(KTX)** | 예매 조회·자동화 차단 사례 보고 | 조회는 앱에서 직접 |
 
-> 출처: 연합뉴스(2026-11-30, 쿠팡 AI 접근 승인제), [Korea Herald(2026-12-03)](https://www.koreaherald.com/article/10958329) (네이버·통신사 AI 제한). 보도 내용이며, 이 레포가 해당 서비스와 직접 확인한 것은 아닙니다.
+> 출처: 연합뉴스(2026-11-30, 쿠팡 AI 접근 승인제)와 [쿠팡 AI 이용 정책 개정 공지](https://shopcafe.cafe24.com/mp/board/notice/front/popview?board_no=15462)(2026-11-26, 12-04 시행), [Korea Herald(2026-12-03)](https://www.koreaherald.com/article/10958329) (네이버·통신사 AI 제한), [Cloudflare Turnstile 문서](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) (토큰 수명). 보도·문서 내용이며, 이 레포가 해당 서비스와 직접 확인한 것은 아닙니다.
 
 **원칙은 하나입니다.** 차단을 우회하지 않습니다. 우회해서 얻는 한 번의 편의보다, 계정이 잠기는 비용이 큽니다.
+
+### 봇 체크는 "사람이 한 번, 그 화면에서 이어서"
+
+캡차·Turnstile·관리형 챌린지가 뜨면, 피클은 거기서 멈추고 화면을 사용자에게 넘깁니다(라이브 화면 핸드오버). 사용자가 버튼을 한 번 누르면 같은 화면에서 하던 일을 이어서 마칩니다. 이때 지키는 것 세 가지.
+
+- **한 화면에서 끝냅니다.** Turnstile 토큰은 만들어진 뒤 **5분**이 지나면 만료되고 **한 번만** 쓸 수 있습니다. 통과시킨 뒤 다른 일을 하다 돌아오면 버튼부터 다시 눌러야 합니다.
+- **알림을 켜 둡니다.** 핸드오버는 사용자가 화면을 열 때까지 멈춰 있습니다. 밤에 걸어 두고 아침에 보면, 이미 만료된 요청인 경우가 많습니다.
+- **약관이 자동 접근을 금지하는 곳은 통과시키지 않습니다.** 위 표의 쿠팡처럼 접속 단계부터 자동화 수단을 제한하는 서비스는, 사람이 버튼을 눌러도 그 뒤를 피클이 이어받는 순간 다시 자동 접근이 됩니다. 그런 곳은 처음부터 사람이 끝까지 합니다.
+
+> 사람이 통과시키는 것은 **그 사이트가 사람의 방문을 허용하고, 자동 접근을 금지하지 않을 때**만입니다. 판단이 서지 않으면 멈추고, 그 사이트의 약관을 먼저 확인하세요.
 
 ---
 
@@ -263,6 +301,8 @@ Ask before anything that spends money, files something in my name, or contacts a
 - `07-pc-control` — a private repo plus a self-hosted GitHub Actions runner, with a five-verb allowlist so only `status`, `logs`, `build`, `restart`, and `shot` can ever run.
 - `08-security-lockdown` — a ten-minute permission audit: connections, access period, payment methods, sharing levels, memories, training switch, activity log.
 - `09-miniapp-web-mirroring` — what a Pickle mini-app can and cannot do (offline page, 10-second and 192 KB request limits, per-request backend), and two patterns for keeping a mini-app and a deployed web app on the same data: an external API as the single source of truth, or the same page auto-deployed to Cloudflare Pages.
+- `10-multi-agent-board` — a shared issue board plus Projects for one assistant and one or two local coding agents: who owns what (and what each may never touch), one account per agent on least privilege (repo Write, Developer roles, never org Owner or billing), and a Mermaid map of where a mini-app's SQLite ends and a production Worker + D1 begins — the two never share a database.
+- `11-qa-tester-and-api` — put your assistant in as customer #1: real signup, onboarding, four UI states per screen, and live API calls, returned as reproducible bug issues and copy-paste `curl`/`fetch`/Python examples, with test-only scoped keys kept in a vault and out of chat, issues, and screenshots.
 
 Every recipe is written for a Korean context (telecom add-ons, Korean insurers, reservation platforms), but the prompts and the protocol in `04` are language-agnostic. Contributions in English are welcome too.
 
