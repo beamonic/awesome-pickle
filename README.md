@@ -25,7 +25,7 @@
 
 피클 채팅에 이 저장소 주소를 붙여넣거나, 필요한 레시피에서 프롬프트만 복사해 쓰세요. [잊은 정기결제 찾기](recipes/01-hidden-money.md)나 [미뤄 둔 예약 전화](recipes/05-phone-calls.md)부터 시작할 수 있습니다. 직접 써 본 방법이 있다면 [사례를 들려주세요](https://github.com/beamonic/awesome-pickle/issues/new?template=recipe-idea.yml).
 
-**다른 사람은 피클로 뭘 했을까요?** 컬리·이마트몰 장바구니에서 배송비까지 맞춰 본 기록, 스마트스토어 정산 보류 원인을 찾은 판매자 후기, 세금 고지서 마감 알림 예문을 모았습니다. [커뮤니티 사례와 사용 예문](community/README.md) · [GitHub 공개 자료 전체 색인](community/catalog.md)
+**다른 사람은 피클로 뭘 했을까요?** 컬리·이마트몰 장바구니에서 배송비까지 맞춰 본 기록, 스마트스토어 정산 보류 원인을 찾은 판매자 후기, 세금 고지서 마감 알림 예문을 모았습니다. [커뮤니티 사례와 사용 예문](community/README.md) · [Threads 후기에서 본 구청 신청·구독 환불](community/threads.md) · [GitHub 공개 자료 전체 색인](community/catalog.md)
 
 > 비공식 커뮤니티 자료입니다. Pickle(pickle.com) 제작사와 제휴·검수 관계가 없습니다.
 > 최근 태그 **v1.5.1 · 2026-12-05** — 초대 코드 나눔 스레드 신설·연결. (v1.5.0에서 README 재구성, 코드 라이선스 분리(MIT), 07·09 샘플 코드 수정.) 자세한 이력은 [CHANGELOG.md](CHANGELOG.md).

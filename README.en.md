@@ -20,7 +20,7 @@
 
 Paste this repository’s URL into Pickle, or copy a prompt from a recipe. Start with [reviewing recurring charges](recipes/01-hidden-money.md) or [making a reservation call](recipes/05-phone-calls.md). Tried something else? [Share your recipe](https://github.com/beamonic/awesome-pickle/issues/new?template=recipe-idea.yml).
 
-**What have people actually tried?** Compare Korean grocery cart totals with delivery fees, read a seller’s account of a delayed Smart Store payout, or try a tax-notice reminder. The Korean guides link to the original records and label user reports and suggested prompts. [Community examples](community/README.md) · [Full source index](community/catalog.md)
+**What have people actually tried?** Compare Korean grocery cart totals with delivery fees, read a seller’s account of a delayed Smart Store payout, or try a tax-notice reminder. The Korean guides link to the original records and label user reports and suggested prompts. [Community examples](community/README.md) · [Threads reports on bulky-waste collection and subscription refunds](community/threads.md) · [Full source index](community/catalog.md)
 
 > Unofficial community material. Not affiliated with or endorsed by the makers of Pickle (pickle.com). Latest tagged version **v1.5.1 (2026-12-05)** — see [CHANGELOG.md](CHANGELOG.md).
 
