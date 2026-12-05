@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: "🎁 피클 초대 코드 나눔"
+    url: https://github.com/beamonic/awesome-pickle/issues/1
+    about: 초대 링크를 나누거나 받고 싶다면 이 스레드 댓글로. 레시피·PR 본문에는 개인 초대 링크를 넣지 않습니다.
   - name: 기여 안내 먼저 읽기
     url: https://github.com/beamonic/awesome-pickle/blob/main/CONTRIBUTING.md
     about: 레시피 형식, 품질 기준, PR 규칙이 있습니다. 3분이면 읽습니다.
