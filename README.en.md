@@ -20,7 +20,7 @@
 
 This repository is **16 recipes that Pickle can read and use today**. No install, no account: you paste one URL.
 
-> Unofficial community material. Not affiliated with or endorsed by the makers of Pickle (pickle.com). Last updated **2026-12-05 (v1.5.0)** — see [CHANGELOG.md](CHANGELOG.md).
+> Unofficial community material. Not affiliated with or endorsed by the makers of Pickle (pickle.com). Last updated **2026-12-05 (v1.5.1)** — see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -44,7 +44,7 @@ This repository is **16 recipes that Pickle can read and use today**. No install
    https://github.com/beamonic/awesome-pickle
    ```
 
-   To pin the content so it cannot change under you, use the tag URL: `https://github.com/beamonic/awesome-pickle/tree/v1.5.0`.
+   To pin the content so it cannot change under you, use the tag URL: `https://github.com/beamonic/awesome-pickle/tree/v1.5.1`.
 
 2. Then paste this line:
 
@@ -54,6 +54,8 @@ This repository is **16 recipes that Pickle can read and use today**. No install
    ```
 
 3. Done. Pickle reads the recipes, fits them to your accounts and calendar, and asks only what it needs.
+
+**Need an invite, or have one spare?** → [🎁 Pickle invite code sharing thread](https://github.com/beamonic/awesome-pickle/issues/1). Personal invite and referral links never go into this repo's text or recipes; sharing happens only in that thread's comments.
 
 **If the link will not open** — the repo is public, so no GitHub connection is needed. If it is still blocked, open any recipe file below and copy only its prompt block; every recipe works without the link.
 
@@ -132,4 +134,4 @@ Recipes must be something you finished yourself, must contain no personal inform
 
 - **Documentation: [CC BY 4.0](LICENSE).**
 - **Code samples (shell, YAML, JavaScript, Python): [MIT](LICENSE-MIT).**
-- `Pickle` and related marks belong to their respective owners. This repo carries no affiliate, advertising or referral links.
+- `Pickle` and related marks belong to their respective owners. This repo carries no affiliate, advertising or personal referral links in its text; invite codes are shared only in the [🎁 invite code thread](https://github.com/beamonic/awesome-pickle/issues/1).
