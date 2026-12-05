@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/beamonic/awesome-pickle/blob/main/CONTRIBUTING.md
     about: 레시피 형식, 품질 기준, PR 규칙이 있습니다. 3분이면 읽습니다.
   - name: "질문: 이 레시피가 안 돼요"
-    url: https://github.com/beamonic/awesome-pickle/discussions
-    about: 특정 사이트에서 막히는 경우는 Discussions에 남겨 주세요.
+    url: https://github.com/beamonic/awesome-pickle/issues
+    about: 특정 사이트에서 막히거나 단계가 안 맞으면 Issues에 남겨 주세요. (Discussions는 쓰지 않습니다)

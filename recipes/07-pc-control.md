@@ -247,11 +247,12 @@ jobs:
       - name: 명령 해석
         id: parse
         env:
+          EVENT: ${{ github.event_name }}
           BODY: ${{ github.event.comment.body }}
           IN_VERB: ${{ inputs.verb }}
           IN_ARG: ${{ inputs.arg }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "verb=$IN_VERB" >> "$GITHUB_OUTPUT"
             echo "arg=$IN_ARG"   >> "$GITHUB_OUTPUT"
           else
@@ -262,7 +263,12 @@ jobs:
           fi
 
       - name: 허용 목록 실행
-        run: bash scripts/allow.sh "${{ steps.parse.outputs.verb }}" "${{ steps.parse.outputs.arg }}" | tee out.txt
+        env:
+          # 이슈 댓글에서 잘라낸 값이므로 반드시 env로만 넘긴다.
+          # run: 안에 ${{ }}를 직접 쓰면 셸이 실행되기 전에 문자열로 치환되어 주입된다.
+          VERB: ${{ steps.parse.outputs.verb }}
+          ARG: ${{ steps.parse.outputs.arg }}
+        run: bash scripts/allow.sh "$VERB" "$ARG" | tee out.txt
 
       - name: 결과 회신
         if: always()
@@ -379,6 +385,7 @@ esac
 
 | 위험 | 왜 위험한가 | 설정 |
 |---|---|---|
+| **레포 쓰기 권한** | **이 레포에 푸시할 수 있는 사람 = 내 PC에서 명령을 실행할 수 있는 사람.** 워크플로도 `allow.sh`도 그 사람이 고칠 수 있으니, 진짜 자물쇠는 허용 목록이 아니라 **쓰기 권한자 목록**입니다 | 협업자 0명(나만), 브랜치 보호, 2단계 인증 |
 | 레포가 공개 | 누구나 워크플로를 고쳐 내 PC에서 실행 | `--private`, 협업자 0명 |
 | PR 트리거 | 포크 코드가 그대로 실행 | `on:`에 `pull_request` 넣지 않기 |
 | 아무나 댓글 | 외부인이 `/run` 한 줄로 실행 | `author_association` 검사 |

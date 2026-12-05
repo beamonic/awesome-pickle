@@ -169,32 +169,79 @@ Worker 하나를 최소 형태로 쓰면 이렇습니다.
 
 ```js
 // worker.js — 데이터의 원본. 웹과 미니앱이 같은 API를 본다.
+// 읽기도 쓰기도 전부 토큰이 필요하다. 토큰 없는 공개 읽기는 "목록을 아는 누구나"의 뜻이 된다.
+const ALLOWED_ORIGIN = "https://app.example.com";   // 내 웹 앱 출처 하나만
+
+function cors(req) {
+  const h = {
+    "Access-Control-Allow-Methods": "GET, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Access-Control-Max-Age": "600",
+    "Vary": "Origin",
+  };
+  // 내 출처일 때만 허용 헤더를 붙인다. 다른 출처에는 헤더가 없으니 브라우저가 막는다.
+  if (req.headers.get("Origin") === ALLOWED_ORIGIN) {
+    h["Access-Control-Allow-Origin"] = ALLOWED_ORIGIN;
+  }
+  return h;
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    const headers = cors(req);
+
+    // 프리플라이트 — 브라우저는 PUT/DELETE 전에 OPTIONS를 먼저 보낸다.
+    // 여기서 204를 돌려주지 않으면 "화면은 뜨는데 저장이 안 됨"이 된다.
+    if (req.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers });
+    }
+
+    // 인증은 네 라우트 전부. GET도 예외가 아니다.
+    if (req.headers.get("authorization") !== `Bearer ${env.API_TOKEN}`) {
+      return Response.json({ error: "unauthorized" }, { status: 401, headers });
+    }
+
+    if (url.pathname === "/api/health" && req.method === "GET") {
+      return Response.json({ ok: true }, { headers });
+    }
 
     if (url.pathname === "/api/items" && req.method === "GET") {
+      const limit = Math.min(Number(url.searchParams.get("limit") || 100), 100);
       const { results } = await env.DB.prepare(
-        "SELECT id, title, done, updated_at FROM items ORDER BY updated_at DESC LIMIT 100"
-      ).all();
-      return Response.json({ items: results });
+        `SELECT id, title, done, updated_at FROM items
+         WHERE (?1 IS NULL OR updated_at < ?1)
+         ORDER BY updated_at DESC LIMIT ?2`
+      ).bind(url.searchParams.get("cursor"), limit).all();
+      const next = results.length === limit ? results[results.length - 1].updated_at : null;
+      return Response.json({ items: results, next_cursor: next }, { headers });
     }
 
     if (url.pathname.startsWith("/api/items/") && req.method === "PUT") {
-      if (req.headers.get("authorization") !== `Bearer ${env.API_TOKEN}`) {
-        return new Response("unauthorized", { status: 401 });
-      }
       const id = decodeURIComponent(url.pathname.split("/").pop());
-      const body = await req.json();
+      const body = await req.json().catch(() => null);
+      if (!body || typeof body.title !== "string") {
+        return Response.json({ error: "title required" }, { status: 400, headers });
+      }
       await env.DB.prepare(
         `INSERT INTO items (id, title, done, updated_at) VALUES (?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            title = excluded.title, done = excluded.done, updated_at = excluded.updated_at`
-      ).bind(id, String(body.title ?? ""), body.done ? 1 : 0, new Date().toISOString()).run();
-      return Response.json({ ok: true });
+      ).bind(id, body.title.slice(0, 200), body.done ? 1 : 0, new Date().toISOString()).run();
+      return Response.json({ ok: true }, { headers });
     }
 
-    return new Response("not found", { status: 404 });
+    if (url.pathname.startsWith("/api/items/") && req.method === "DELETE") {
+      const id = decodeURIComponent(url.pathname.split("/").pop());
+      const info = await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(id).run();
+      // 지울 게 없어도 200/404 중 하나를 분명히 돌려준다. 조용한 성공은 "지워졌다"는 착각을 만든다.
+      if (info.meta.changes === 0) {
+        return Response.json({ error: "not found" }, { status: 404, headers });
+      }
+      return Response.json({ ok: true }, { headers });
+    }
+
+    return Response.json({ error: "not found" }, { status: 404, headers });
   }
 };
 ```
@@ -209,20 +256,26 @@ CREATE TABLE IF NOT EXISTS items (
 );
 ```
 
-웹 쪽 CORS는 **내 웹 앱의 출처 하나만** 허용합니다. 토큰을 쓰는 API에 `*`를 열면, 그 주소를 아는 누구나 쓸 수 있게 됩니다.
+웹 쪽 CORS는 **내 웹 앱의 출처 하나만** 허용합니다. 토큰을 쓰는 API에 `*`를 열면, 그 주소를 아는 누구나 쓸 수 있게 됩니다. 그리고 위 코드에서 눈여겨볼 세 가지.
+
+- **읽기도 토큰을 요구합니다.** `GET`만 열어 두면, 주소를 아는 누구나 `curl` 한 줄로 내 체크리스트를 읽습니다. "공개해도 되는 데이터"라면 처음부터 별도 경로(`/api/public/...`)로 나누세요.
+- **`OPTIONS`를 먼저 처리합니다.** 브라우저는 `PUT`·`DELETE` 전에 프리플라이트를 보냅니다. 여기서 204를 돌려주지 않으면, 화면은 뜨는데 저장만 조용히 실패합니다.
+- **`DELETE`를 구현합니다.** 표에만 있고 코드에 없으면, 화면에서 지운 항목이 다음 새로고침에 되살아납니다.
 
 ### 2단계 — `app.py`를 프록시로
 
 미니앱 백엔드는 **원본 API를 부르는 얇은 창구**입니다. 여기에 데이터를 따로 쌓지 않습니다. 쌓으면 원본이 둘이 됩니다.
 
 ```python
+import os
 import requests
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
 WEB_API = "https://api.example.com"   # 원본 API 주소 (끝에 / 없이)
-TOKEN = "..."                          # app.py 안에만. index.html에는 절대 넣지 않는다
+# 환경변수가 있으면 그것을, 없으면 파일 안의 값. 둘 다 "이 파일 밖으로 새지 않게" 관리한다.
+TOKEN = os.environ.get("WEB_API_TOKEN", "...")   # app.py 안에만. index.html에는 절대 넣지 않는다
 TIMEOUT = 6                            # 요청당 10초 제한 안에서 여유를 둔다
 HEAD = {"Authorization": f"Bearer {TOKEN}"}
 
@@ -365,7 +418,7 @@ jobs:
 | 1 | 미니앱의 현재 데이터 구조를 읽고 "무엇이 원본이어야 하는지" 목록을 만든다 | 어느 값이 웹에도 보여야 하는지 정한다 |
 | 2 | 원본 API의 경로·필드· id 규칙을 제안한다 | Worker/Supabase 프로젝트를 만들고 토큰을 발급한다 |
 | 3 | `app.py` 프록시와 페이지의 갱신 코드를 쓴다 | `app.py`에 토큰을 넣고, 그 파일이 공개되지 않게 한다 |
-| 4 | `curl`로 `GET`·`PUT`·`DELETE`를 호출해 검증한다 | 웹 앱에서 한 번, 미니앱에서 한 번 바꿔 본다 |
+| 4 | `curl`로 `GET`·`PUT`·`DELETE`와 **토큰 없음(401)·`OPTIONS`(204)** 를 호출해 검증한다 | 웹 앱에서 한 번, 미니앱에서 한 번 바꿔 본다 |
 | 5 | 패턴 B를 원하면 Pages 설정과 워크플로를 만든다 | Cloudflare API 토큰을 GitHub Secrets에 넣는다 |
 | 6 | 어긋난 값·실패한 호출을 표로 보고한다 | 남길지 되돌릴지 정한다 |
 
@@ -380,8 +433,11 @@ jobs:
 1. 먼저 미니앱의 index.html과 app.py를 읽고, 지금 데이터가 어디에 어떤 모양으로 저장되는지 표로 알려 줘.
 2. 그중 "웹에도 똑같이 보여야 하는 값"과 "미니앱에만 있어도 되는 값"을 나눠서 제안해 줘. 내가 고를게.
 3. 원본은 외부 웹 API 하나로 두자. Cloudflare Workers + D1 기준으로
-   GET /api/items (limit·cursor), PUT /api/items/{id}, DELETE /api/items/{id} 네 개를 만들어 줘.
+   GET /api/items (limit·cursor), PUT /api/items/{id}, DELETE /api/items/{id}, GET /api/health 네 개를 만들어 줘.
    - id는 클라이언트가 만들게 해서 재시도해도 중복이 안 생기게.
+   - 네 라우트 전부 Bearer 토큰을 검사하게 (읽기도 토큰이 필요하게).
+   - 브라우저 프리플라이트를 위해 OPTIONS는 204로 답하고,
+     Access-Control-Allow-Origin은 내 웹 출처 하나만, 헤더는 Authorization·Content-Type만 허용해.
    - updated_at을 저장하고, 동시에 고쳤을 때 어떻게 할지 규칙을 정해서 알려 줘.
 4. 미니앱 app.py는 그 API를 requests로 중계하는 얇은 프록시로 바꿔 줘.
    - 요청당 10초 제한이 있으니 외부 호출 타임아웃은 6초로.
@@ -391,7 +447,8 @@ jobs:
    - 첫 화면은 window.initialData로 바로 그리고
    - 탭으로 돌아올 때(visibilitychange)와 쓰기 직후에 다시 읽게 해 줘.
    - 목록이 192KB를 넘을 수 있으니 페이지네이션을 넣어 줘.
-6. 다 만든 뒤 curl로 GET·PUT·DELETE를 실제로 호출해서 결과를 보여 주고,
+6. 다 만든 뒤 curl로 GET·PUT·DELETE를 실제로 호출하고, 토큰 없이 부르면 401이 오는지,
+   OPTIONS가 204와 CORS 헤더를 돌려주는지까지 확인해서 결과를 보여 주고,
    웹에서 바꾼 값이 미니앱에, 미니앱에서 바꾼 값이 웹에 보이는지 확인한 내용을 표로 알려 줘.
 
 규칙:
@@ -409,7 +466,7 @@ jobs:
 |---|---|
 | 원본 | API 주소, 데이터베이스 종류, 테이블·필드 |
 | 바꾼 파일 | `app.py`, `index.html`, 워크플로 (경로까지) |
-| 검증한 호출 | `GET`·`PUT`·`DELETE` 각각의 상태 코드와 응답 요약 |
+| 검증한 호출 | `GET`·`PUT`·`DELETE`·`OPTIONS` 각각의 상태 코드와 응답 요약, 토큰 없음(401) 확인 |
 | 양쪽 확인 | 웹 → 미니앱, 미니앱 → 웹 각각 무엇을 바꿔서 무엇이 보였는지 |
 | 실패 시 동작 | 원본 API를 막았을 때 화면이 무엇을 보여 줬는지 |
 | 남은 일 | 토큰 회전, 도메인, 백업처럼 사람이 해야 하는 것 |
@@ -444,6 +501,9 @@ jobs:
 | Pages에 `api/...` 없음 | 화면은 뜨는데 데이터가 빔 | 얇은 프록시 함수 또는 원본 API 직접 호출 |
 | 보기 전용 링크로 쓰기 테스트 | 눌러도 저장 안 됨 | 그건 읽기 전용. A/B로 배포한다 |
 | 두 곳에서 동시에 수정 | 한쪽이 조용히 사라짐 | `updated_at` 규칙 또는 덧붙이기 |
+| `GET`에만 인증이 없음 | 주소를 아는 누구나 내 목록을 `curl`로 읽음 | 네 라우트 전부 토큰 검사 (읽기도) |
+| 저장은 되는데 화면에 안 보임 | `OPTIONS`·CORS 헤더가 없어 프리플라이트에서 실패 | `OPTIONS` 204 + 출처 하나만 허용 |
+| 지운 항목이 되살아남 | `DELETE` 핸들러가 없음(표에만 있음) | `DELETE` 구현 + 응답 코드 확인 |
 | 토큰을 페이지에 넣음 | 링크를 아는 누구나 내 데이터에 씀 | 토큰은 백엔드로, 이미 넣었다면 즉시 회전 |
 
 ---
