@@ -22,6 +22,8 @@ Paste this repository’s URL into Pickle, or copy a prompt from a recipe. Start
 
 **What have people actually tried?** Compare Korean grocery cart totals with delivery fees, read a seller’s account of a delayed Smart Store payout, or try a tax-notice reminder. The Korean guides link to the original records and label user reports and suggested prompts. [Community examples](community/README.md) · [Threads reports on bulky-waste collection and subscription refunds](community/threads.md) · [Full source index](community/catalog.md)
 
+The [everyday task guides (Korean)](community/life-guides.md) cover shipping and customs, health checkups, travel, moving, pet records, car upkeep, and running a solo business. Each guide includes a sample prompt and the record to check for completion.
+
 > Unofficial community material. Not affiliated with or endorsed by the makers of Pickle (pickle.com). Latest tagged version **v1.5.1 (2026-12-05)** — see [CHANGELOG.md](CHANGELOG.md).
 
 ---

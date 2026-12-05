@@ -31,6 +31,7 @@
 
 ## 커뮤니티 사례와 출처
 
+- [생활 업무별 가이드](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/community/life-guides.md) — 택배·통관, 검진, 여행, 이사, 반려동물, 차량, 1인 사업 운영의 공개 사용 근거·공식 절차·예문과 확인할 증빙.
 - [Threads 사용 후기](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/community/threads.md) — 대형폐기물 신청, 구독 환불, 판매자 정산과 체험단의 진행 단계, 주제별 빈도와 게시물별 출처.
 - [커뮤니티 활용 사례](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/community/README.md) — 장보기 계산, 정산 보류, 세금 고지 알림, 판매 채널 운영의 근거와 요청 예문.
 - [GitHub 공개 자료 색인](https://raw.githubusercontent.com/beamonic/awesome-pickle/main/community/catalog.md) — 항목별 원문과 근거 유형. 이용자가 보고한 결과와 아이디어를 구분한다.

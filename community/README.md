@@ -4,6 +4,8 @@
 
 [Threads 후기에서 본 구청 대형폐기물 신청·환불·체험단](threads.md) · [외부 자료 전체 색인](catalog.md) · [비모닉 레시피](../README.md#레시피-목록) · [내가 해 본 사례 제보](https://github.com/beamonic/awesome-pickle/issues/new?template=recipe-idea.yml)
 
+[생활 업무별 가이드](life-guides.md)에서 택배 반송, 이사 정산, 검진 준비 등 일상 업무에 쓸 예문과 공식 확인 경로를 볼 수 있습니다.
+
 ## 장보기 전에 배송비까지 맞춰 보기
 
 같은 작성자가 쇼핑몰을 바꿔 가며 피클의 장바구니 결과와 미리 계산한 금액을 대조했습니다. 아래 금액은 2026년 당시 화면에 표시된 결제예정액입니다.
