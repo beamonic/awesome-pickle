@@ -5,7 +5,7 @@
 <h1 align="center">🥒 awesome-pickle</h1>
 
 <p align="center">
-  <b>16 life-automation recipes that a Pickle assistant can read and run today.</b><br>
+  <b>Community recipes for everyday tasks with the Pickle AI assistant.</b><br>
   <sub>Korean-language recipes with copy-paste prompts. <a href="README.md">한국어 README</a></sub>
 </p>
 
@@ -18,7 +18,7 @@
 
 **Pickle** is a Korean personal AI assistant you delegate to from a chat. It opens a browser, makes phone calls, pulls government documents, and comes back on its own at a time you set.
 
-This repository is **16 recipes that Pickle can read and use today**. No install, no account: you paste one URL.
+Paste this repository’s URL into Pickle, or copy a prompt from a recipe. Start with [reviewing recurring charges](recipes/01-hidden-money.md) or [making a reservation call](recipes/05-phone-calls.md). Tried something else? [Share your recipe](https://github.com/beamonic/awesome-pickle/issues/new?template=recipe-idea.yml).
 
 > Unofficial community material. Not affiliated with or endorsed by the makers of Pickle (pickle.com). Last updated **2026-12-05 (v1.5.1)** — see [CHANGELOG.md](CHANGELOG.md).
 
@@ -61,9 +61,9 @@ This repository is **16 recipes that Pickle can read and use today**. No install
 
 ---
 
-## The 16 recipes
+## Recipe index
 
-### 🟢🟡 Everyday life (11)
+### 🟢🟡 Everyday life
 
 | # | Recipe | Level | Time | You get |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ This repository is **16 recipes that Pickle can read and use today**. No install
 | [15](recipes/15-screenshot-to-board.md) | 📱 **Screenshot → board** — a screen you open daily | 🟢 | 20–30 min | One board you actually use |
 | [16](recipes/16-social-listening.md) | 📣 **One topic, one line a day** | 🟡 | 30 min + 10/day | A daily brief and post ideas |
 
-### 🔴 Developer (5)
+### 🔴 Developer recipes
 
 | # | Recipe | Level | Time | You get |
 |---|---|---|---|---|

@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="assets/banner.png" alt="awesome-pickle — 피클에 읽히는 생활 자동화 레시피 16편" width="100%">
+  <img src="assets/banner.png" alt="awesome-pickle · 피클 생활 자동화 레시피" width="100%">
 </p>
 
 <h1 align="center">🥒 awesome-pickle</h1>
 
 <p align="center">
-  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 16가지.</b><br>
-  복붙해서 쓰는 레시피 · 프롬프트 · 이슈 템플릿
+  <b>피클(Pickle)로 해 본 생활 자동화 레시피를 모읍니다.</b><br>
+  구독 정리, 취소표 확인, 예약 전화에 쓴 프롬프트와 실행 순서
   <br>
-  <sub>Copy-paste recipes that make your Pickle AI assistant useful today.</sub>
+  <sub>Community recipes for the Pickle AI assistant · <a href="README.en.md">English guide</a></sub>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 **피클(Pickle)** 은 폰에서 채팅으로 심부름시키는 한국어 AI 비서입니다. 브라우저를 열고, 전화를 걸고, 서류를 뽑고, 정해진 시각에 혼자 돌아옵니다.
 
-이 저장소는 **그 피클에게 읽히면 오늘 바로 쓸 수 있는 레시피 16편**입니다. 설치도, 계정도 필요 없습니다. 주소 하나 붙이면 끝.
+피클 채팅에 이 저장소 주소를 붙여넣거나, 필요한 레시피에서 프롬프트만 복사해 쓰세요. [잊은 정기결제 찾기](recipes/01-hidden-money.md)나 [미뤄 둔 예약 전화](recipes/05-phone-calls.md)부터 시작할 수 있습니다. 직접 써 본 방법이 있다면 [사례를 들려주세요](https://github.com/beamonic/awesome-pickle/issues/new?template=recipe-idea.yml).
 
 > 비공식 커뮤니티 자료입니다. Pickle(pickle.com) 제작사와 제휴·검수 관계가 없습니다.
 > 최근 업데이트 **2026-12-05 · v1.5.1** — 초대 코드 나눔 스레드 신설·연결. (v1.5.0에서 README 재구성, 코드 라이선스 분리(MIT), 07·09 샘플 코드 수정.) 자세한 이력은 [CHANGELOG.md](CHANGELOG.md).
@@ -32,7 +32,7 @@
 
 ## 나는 누구 → 이 3편부터
 
-16편을 다 볼 필요는 없습니다. 세 편만 골라 쓰고, 나머지는 필요할 때 꺼내 쓰세요.
+아래 표에서 내 상황에 맞는 줄을 고르고, 오늘 필요한 레시피부터 열어 보세요.
 
 | 나는… | 이 3편부터 |
 |---|---|
@@ -47,7 +47,7 @@
 
 ## 먼저, 이 다섯 줄
 
-레시피보다 **이걸 먼저** 피클에게 붙여넣으세요. 16편의 프롬프트에 전부 들어 있는 안전선이고, 한 번 넣어 두면 그 뒤로 계속 적용됩니다. 파일로도 있습니다: [`safety-5lines.txt`](safety-5lines.txt)
+레시피보다 **이걸 먼저** 피클에게 붙여넣으세요. 모든 레시피에서 쓰는 공통 규칙입니다. [텍스트 파일로 열기](safety-5lines.txt)
 
 ```
 앞으로 내 일을 도울 때 이 다섯 줄을 항상 지켜.
@@ -84,13 +84,13 @@
 >
 > **초대 코드가 필요하거나, 남는 코드를 나눠 주고 싶다면** → **[🎁 피클 초대 코드 나눔 스레드](https://github.com/beamonic/awesome-pickle/issues/1)**. 이 레포의 본문·레시피에는 개인 초대 링크를 두지 않고, 나눔은 그 이슈 댓글에서만 합니다.
 
-> **링크가 안 열린다면** — 이 레포는 공개라 GitHub 연결이 없어도 읽힙니다. 그래도 그 순간 막혔다면, 아래 레시피 파일 하나를 열어 "프롬프트" 블록만 복사해 붙여넣어도 똑같이 동작합니다. 16편 전부 링크 없이 쓸 수 있게 썼습니다.
+> **링크가 안 열린다면** — 이 레포는 공개라 GitHub 연결이 없어도 읽힙니다. 그래도 그 순간 막혔다면, 아래 레시피 파일 하나를 열어 "프롬프트" 블록만 복사해 붙여넣어도 똑같이 동작합니다.
 
 ---
 
-## 레시피 16개
+## 레시피 목록
 
-### 🟢🟡 생활 레시피 11편 — 폰과 계정만 있으면 됩니다
+### 🟢🟡 생활 레시피 — 폰과 계정만 있으면 됩니다
 
 | # | 레시피 | 난이도 | 걸리는 시간 | 준비물 | 남는 것 |
 |---|---|---|---|---|---|
@@ -106,7 +106,7 @@
 | [15](recipes/15-screenshot-to-board.md) | 📱 **스크린샷 → 보드** — 캡처를 오늘 쓰는 화면으로 | 🟢 | 20~30분 | 캡처·목록, 피클 앱 | 매일 여는 화면 하나 |
 | [16](recipes/16-social-listening.md) | 📣 **한 주제, 매일 한 줄** — 반응 추적·글감 | 🟡 | 30분 + 하루 10분 | 주제 3개, 발행 채널 | 매일 한 장 + 글감 목록 |
 
-### 🔴 개발자용 5편 — 레포·서버·키가 필요합니다
+### 🔴 개발자용 레시피 — 레포·서버·키가 필요합니다
 
 | # | 레시피 | 난이도 | 걸리는 시간 | 준비물 | 남는 것 |
 |---|---|---|---|---|---|
@@ -214,7 +214,7 @@
 
 ## 개발자용 레시피, 한 줄씩
 
-> 아래 다섯 편은 **레포·서버·키**가 필요합니다. 피클을 처음 쓴다면 위의 생활 레시피부터 끝내세요. 이 다섯 편은 "피클을 이미 매일 쓰고 있고, 피클 밖의 것도 맡기고 싶다"는 사람을 위한 것입니다.
+> 피클을 내 개발 환경에 연결하는 레시피입니다. 각 레시피에 필요한 **저장소·서버·키**는 위 표의 준비물 칸에서 확인하세요.
 
 ### 🤖 04. 에이전트 인계 규약
 
@@ -289,7 +289,7 @@
 
 ## 피클이 못 하는 것
 
-"무엇을 할 수 있나"보다 "무엇을 못 하나"가 먼저 궁금한 분들을 위해 한 표로 모았습니다. 16편을 읽다 보면 이 경계에 계속 부딪힙니다.
+"무엇을 할 수 있나"보다 "무엇을 못 하나"가 먼저 궁금한 분들을 위해 한 표로 모았습니다.
 
 | 못 하는 것 | 실제로 일어나는 일 | 대신 이렇게 |
 |---|---|---|
@@ -323,7 +323,7 @@
 
 ## 직접 만든 레시피를 올려 주세요
 
-이 레포는 한 사람의 레시피 모음이 아니라, 피클 쓰는 사람들이 같이 채우는 목록입니다. PR 환영합니다.
+피클 쓰는 사람들이 같이 채우는 목록입니다. 잘된 방법과 막힌 지점을 함께 적어 주세요.
 
 **레시피 하나의 조건은 세 가지입니다.**
 
@@ -349,9 +349,9 @@
 
 ## English
 
-Short English version: **[README.en.md](README.en.md)** — what Pickle is, who should start with which three recipes, the 16 recipes by difficulty, and what Pickle cannot do.
+Short English version: **[README.en.md](README.en.md)** — what Pickle is, who should start with which three recipes, the recipe index by difficulty, and what Pickle cannot do.
 
-**awesome-pickle** is a small, opinionated pack of recipes for [Pickle](https://pickle.com), a Korean personal AI assistant app. Pickle can read any public GitHub repository, so the whole install is one message.
+**awesome-pickle** is a community collection of recipes for [Pickle](https://pickle.com), a Korean personal AI assistant app. Pickle can read any public GitHub repository, so the whole install is one message.
 
 **Use it in 10 seconds.** Open your Pickle chat, paste this repo URL, then paste:
 
@@ -368,7 +368,7 @@ Every recipe is written for a Korean context (telecom add-ons, Korean insurers, 
 
 ## ⭐ 도움이 됐다면
 
-스타 하나면 다음 레시피를 씁니다. 레시피를 써 보고 "이렇게 됐다"가 있으면 [이슈](https://github.com/beamonic/awesome-pickle/issues)로 알려 주세요. 다음 버전에 반영합니다.
+다시 찾아보려면 GitHub에서 **Star**로 저장해 두세요. 직접 써 보셨다면 어떤 일을 맡겼고 어디까지 됐는지 [이슈](https://github.com/beamonic/awesome-pickle/issues)로 알려 주세요.
 
 ---
 
