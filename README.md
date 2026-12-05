@@ -5,7 +5,7 @@
 <h1 align="center">🥒 awesome-pickle</h1>
 
 <p align="center">
-  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 11가지.</b><br>
+  <b>피클(Pickle)에 이 링크 하나 읽히면, 오늘 안에 쓸 수 있는 생활 자동화 16가지.</b><br>
   복붙해서 쓰는 레시피 · 프롬프트 · 이슈 템플릿<br>
   <sub>Copy-paste recipes that make your Pickle AI assistant useful today.</sub>
 </p>
@@ -47,7 +47,7 @@
 
 - [10초 사용법](#10초-사용법)
 - [최근 추가](#최근-추가)
-- [레시피 11개](#레시피-11개)
+- [레시피 16개](#레시피-16개)
 - [지금 막히는 사이트](#지금-막히는-사이트)
 - [모든 레시피에 깔린 안전선](#모든-레시피에-깔린-안전선)
 - [직접 만든 레시피를 올려 주세요](#직접-만든-레시피를-올려-주세요)
@@ -56,6 +56,18 @@
 ---
 
 ## 최근 추가
+
+**v1.4.0 — 2026-12-05** · 레시피 11개 → **16개**
+
+| # | 새 레시피 | 한 줄 |
+|---|---|---|
+| [12](recipes/12-quiet-watcher.md) | 🔔 빈자리·오픈 감시 | 매일 확인하다 지치지 않게 — **바뀐 게 있을 때만** 알립니다 |
+| [13](recipes/13-new-account.md) | 🪪 새 계정 하나, 끝까지 | 별칭 메일부터 프로필·2단계 인증·첫 게시물까지 한 번에 |
+| [14](recipes/14-inbox-hub.md) | 📥 받는 창구 하나로 | 메일함 넷과 이슈를 **하루 두 번**의 다이제스트로 |
+| [15](recipes/15-screenshot-to-board.md) | 📱 스크린샷 한 장 → 보드 | 캡처를 **20분 만에** 폰에서 여는 화면으로 |
+| [16](recipes/16-social-listening.md) | 📣 한 주제, 매일 한 줄 | 반응은 매일, 발행은 주 1회 — 초안까지만 |
+
+12~16은 앞의 레시피들이 **하나의 일**을 다루는 데 비해, **매일 반복되는 일**을 굴러가게 하는 데 초점을 맞췄습니다. 12는 02(예매)의 "기다리는 동안", 14는 04(인계)의 "받는 쪽", 15는 09(미러링)의 "처음 만드는 쪽"입니다. 13·16은 기존 레시피에 없던 **계정을 만들고 굴리는 일**입니다.
 
 **v1.3.0 — 2026-12-05** · 레시피 9개 → **11개**
 
@@ -107,7 +119,7 @@
 
 ---
 
-## 레시피 11개
+## 레시피 16개
 
 | # | 레시피 | 걸리는 시간 | 준비물 | 남는 것 |
 |---|---|---|---|---|
@@ -122,6 +134,11 @@
 | [09](recipes/09-miniapp-web-mirroring.md) | 🌐 **미니앱 ↔ 웹 앱 미러링** — 같은 화면, 같은 데이터 | 30~60분 (처음엔 2~3시간) | 외부 웹 API 하나, 쓰기 토큰 | 웹·폰이 같이 쓰는 원본 하나 |
 | [10](recipes/10-multi-agent-board.md) | 🧩 **멀티 에이전트 작업 보드** — 피클 + 로컬 에이전트 팀, 계정 분리 | 40~60분 | 비공개 레포, 로컬 에이전트 1~2개 | 역할이 겹치지 않는 보드 + 최소 권한 계정표 |
 | [11](recipes/11-qa-tester-and-api.md) | 🧪 **1호 QA 테스터 & API 초안** — 내 서비스에 피클을 첫 유저로 | 30~50분 | 스테이징 주소, 테스트 계정·키 | 첫 사용자 리포트 + 복붙 API 예제 |
+| [12](recipes/12-quiet-watcher.md) | 🔔 **빈자리·오픈 감시** — 조용히 지켜보다 열렸을 때만 | 20분 + 대기 | 대상 1~5개, 예약처 계정, 조건 | 놓친 빈자리 0, 알림 피로 0 |
+| [13](recipes/13-new-account.md) | 🪪 **새 계정 하나, 끝까지** — 별칭부터 2단계 인증까지 | 40~60분 | 별칭 메일, 아이디 후보 3개 | 잠기지 않는 계정 + 관리표 |
+| [14](recipes/14-inbox-hub.md) | 📥 **받는 창구 하나로** — 하루 두 번 다이제스트 | 30~40분 | 메일함 2~4개, 중요 발신자 | 놓친 메일 0, 하루 두 번 |
+| [15](recipes/15-screenshot-to-board.md) | 📱 **스크린샷 → 보드** — 캡처를 오늘 쓰는 화면으로 | 20~30분 | 캡처·목록, 피클 앱 | 매일 여는 화면 하나 |
+| [16](recipes/16-social-listening.md) | 📣 **한 주제, 매일 한 줄** — 반응 추적·글감 | 30분 + 하루 10분 | 주제 3개, 발행 채널 | 매일 한 장 + 글감 목록 |
 
 ### 💰 01. 놓친 돈 찾기
 
@@ -211,6 +228,46 @@
 
 → [레시피 열기](recipes/11-qa-tester-and-api.md)
 
+### 🔔 12. 빈자리·오픈 감시
+
+인기 예약은 잡는 날보다 **기다리는 날**이 깁니다. 플랫폼의 빈자리 알림을 먼저 켜고, 그다음에 하루 2~4회 정해진 시각에만 확인합니다. **바뀐 게 없으면 아무 말도 하지 않고**, 열렸을 때만 즉시 알립니다. "확인 못 함"은 "없음"과 구분해서 알리고, 예약이 끝나거나 기간이 지나면 감시를 스스로 멈춥니다.
+
+**이런 사람에게:** 취소표를 기다리다 매일 새로고침하다 지쳐서 그만둔 사람.
+
+→ [레시피 열기](recipes/12-quiet-watcher.md)
+
+### 🪪 13. 새 계정 하나, 끝까지
+
+새 프로젝트·브랜드 계정을 만들 때 아이디를 먼저 정하고, **용도별 메일 별칭**을 만들고, 프로필 3줄과 첫 게시물까지 채웁니다. 끝나면 **2단계 인증·복구 코드·백업 연락처**를 사용자가 직접 걸고, 갱신일과 담당을 관리표에 남깁니다. `+` 별칭으로 보낸 초대가 안 되는 서비스, 인증 메일이 안 오는 경우 같은 함정도 정리했습니다.
+
+**이런 사람에게:** 계정은 만들었는데 프로필이 비어 있고, 2단계 인증은 아직인 사람.
+
+→ [레시피 열기](recipes/13-new-account.md)
+
+### 📥 14. 받는 창구 하나로
+
+메일함이 여러 개면 알림만 늘고 판단은 줄어듭니다. 주소별 용도를 나누고(사람 / 회사 / 가입·알림), 제목·발신자·첫 세 줄로 **지금·오늘·나중·무시** 네 칸에 넣습니다. 하루 두 번만 다이제스트를 받고, 답장은 3~5줄 초안까지. 다른 사람 손이 필요한 일은 이슈 네 줄로 넘깁니다.
+
+**이런 사람에게:** 안 읽은 메일 숫자만 보고, 정작 답장해야 할 메일을 놓친 사람.
+
+→ [레시피 열기](recipes/14-inbox-hub.md)
+
+### 📱 15. 스크린샷 한 장 → 보드
+
+캡처·메모를 표로 정리하고, **첫 화면에 오늘 할 것 세 개**만 두는 미니앱 보드로 만듭니다. 외부 라이브러리 없이, 체크 상태는 저장되게. 만들고 나서 폰에서 빈 화면·긴 목록·작은 화면을 확인하고, 탭에는 매일 쓰는 5개만 남깁니다.
+
+**이런 사람에게:** 노션이나 시트를 만들어 두고 한 번도 안 연 사람.
+
+→ [레시피 열기](recipes/15-screenshot-to-board.md)
+
+### 📣 16. 한 주제, 매일 한 줄
+
+주제 3개만 매일 훑고, **새 소식·반복 질문·반응 급증·불만** 중 세 개를 한 장으로 받습니다. 사실과 내 해석을 나눠 적고, 질문 5개를 글감으로 쌓아 주 1회 하나를 발행합니다. 답글·DM은 초안까지만 — 자동 발송은 하지 않습니다.
+
+**이런 사람에게:** SNS를 보면 시간만 가고, 무엇을 쓸지 매번 처음부터 고민하는 사람.
+
+→ [레시피 열기](recipes/16-social-listening.md)
+
 ---
 
 ## 지금 막히는 사이트
@@ -224,6 +281,7 @@
 | **네이버** | 고객센터 AI 콜 제한 (자기 신고 기반, 보도) | 05에서 시도하지 않고 1:1 문의로 안내 |
 | **KT·SKT** | 해지·명의변경·요금제 변경 같은 **계정 단위 업무는 AI 대리 불가**, 본인 회선 콜백 필요 (보도) | 05에서 처음부터 본인이. 단순 문의만 맡김 |
 | **코레일(KTX)** | 예매 조회·자동화 차단 사례 보고 | 조회는 앱에서 직접 |
+| **인스타그램 · 스레드** | 로그인하지 않으면 대부분의 내용을 볼 수 없고, 비공식 수집·자동 DM·대량 팔로우는 정책 위반 | 16에서 **내 계정의 알림·내 글 반응**만 본다. 남의 계정 수집은 하지 않는다 |
 
 > 출처: 연합뉴스(2026-11-30, 쿠팡 AI 접근 승인제)와 [쿠팡 AI 이용 정책 개정 공지](https://shopcafe.cafe24.com/mp/board/notice/front/popview?board_no=15462)(2026-11-26, 12-04 시행), [Korea Herald(2026-12-03)](https://www.koreaherald.com/article/10958329) (네이버·통신사 AI 제한), [Cloudflare Turnstile 문서](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) (토큰 수명). 보도·문서 내용이며, 이 레포가 해당 서비스와 직접 확인한 것은 아닙니다.
 
@@ -303,6 +361,11 @@ Ask before anything that spends money, files something in my name, or contacts a
 - `09-miniapp-web-mirroring` — what a Pickle mini-app can and cannot do (offline page, 10-second and 192 KB request limits, per-request backend), and two patterns for keeping a mini-app and a deployed web app on the same data: an external API as the single source of truth, or the same page auto-deployed to Cloudflare Pages.
 - `10-multi-agent-board` — a shared issue board plus Projects for one assistant and one or two local coding agents: who owns what (and what each may never touch), one account per agent on least privilege (repo Write, Developer roles, never org Owner or billing), and a Mermaid map of where a mini-app's SQLite ends and a production Worker + D1 begins — the two never share a database.
 - `11-qa-tester-and-api` — put your assistant in as customer #1: real signup, onboarding, four UI states per screen, and live API calls, returned as reproducible bug issues and copy-paste `curl`/`fetch`/Python examples, with test-only scoped keys kept in a vault and out of chat, issues, and screenshots.
+- `12-quiet-watcher` — watch sold-out slots and announced openings without burning out: platform alerts first, two to four checks a day, **silence when nothing changed**, immediate alert when something opens, and a stop condition so the watcher doesn't become noise.
+- `13-new-account` — create a new account end to end: a purpose-specific email alias, three handle candidates checked before signup, a three-line profile, a first post, then 2FA, recovery codes and a management table that records renewals without ever storing the password.
+- `14-inbox-hub` — turn several mailboxes plus an issue tracker into one flow: purpose per address, a four-bin triage rule, two digests a day, three-line reply drafts (send stays with you), and a four-line issue handoff for anything another person must do.
+- `15-screenshot-to-board` — turn a screenshot or a list into a mini-app board in about twenty minutes: table first, three items on the first screen, state saved in the backend, no external libraries, five tabs kept, and a check on empty, long and small screens.
+- `16-social-listening` — three topics, one line a day: fact vs. interpretation, three signals only, five post ideas banked for one weekly post, three-line reply drafts, and 24-hour / 7-day numbers instead of likes — no auto-posting or auto-DM.
 
 Every recipe is written for a Korean context (telecom add-ons, Korean insurers, reservation platforms), but the prompts and the protocol in `04` are language-agnostic. Contributions in English are welcome too.
 
