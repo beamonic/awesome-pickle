@@ -132,6 +132,8 @@ The same text is in [`safety-5lines.txt`](safety-5lines.txt). Paste it once, bef
 
 Recipes must be something you finished yourself, must contain no personal information, and must state the risk (money spent, other people contacted, reversibility). See [CONTRIBUTING.md](CONTRIBUTING.md) and the [recipe idea form](https://github.com/beamonic/awesome-pickle/issues/new?template=recipe-idea.yml). English contributions are welcome.
 
+Free trials and simulated-investing flows for a service or mini-app operated by the contributor are conditionally accepted only when placed under `community/`, with an explicit disclosure that the contributor operates it, and with unnecessary external APIs and additional promotional links excluded. Service links needed for the trial are allowed under these conditions. Real-money trading, wallet connections, deposits, and investment solicitation remain prohibited, including in these flows. Advertising, affiliate, and personal referral links remain prohibited. See [CONTRIBUTING.md](CONTRIBUTING.md#본인이-운영하는-서비스미니앱) for the full criteria.
+
 ---
 
 ## License
