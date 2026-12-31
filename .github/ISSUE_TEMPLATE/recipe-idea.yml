@@ -25,7 +25,7 @@ body:
       placeholder: |
         상황: 택배가 오는 날 집에 없을 때가 많음
         시키는 일: 배송 조회해서 도착 예정 시간이 바뀌면 알려 주고, 가능하면 배송지 변경
-        남는 것: 헛걸음 0회
+        남는 것: 확인한 배송 예정 시각과 변경 접수 내역
     validations:
       required: true
 
@@ -46,6 +46,22 @@ body:
     attributes:
       label: 실제로 쓴 프롬프트 (있으면)
       render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: 실행 환경과 막힌 단계
+      description: 실행일, 기기나 운영체제, 확인한 결과와 실패한 방법을 적어 주세요. 실패가 없었다면 어디까지 확인했는지 적어 주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: operator
+    attributes:
+      label: 본인 운영 서비스 또는 미니앱인 경우
+      description: 제작·운영 관계와 무료 체험 범위를 밝혀 주세요. 외부 API·홍보 링크는 제외합니다. 실거래, 지갑 연결, 입금, 투자 권유는 받지 않습니다.
     validations:
       required: false
 

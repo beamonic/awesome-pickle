@@ -4,9 +4,11 @@ slug: agent-handoff-protocol
 category: agent
 effort: 30분
 needs: [GitHub 레포 하나, 로컬 코딩 에이전트(Claude Code·Codex 등)]
-payoff: 인계 실패 0, 재작업 0, 기록이 남는 협업
+payoff: 담당자와 완료 조건, 결과가 한 이슈에 남는 인계 기록
 risk: 중 — 레포 공개 범위 확인 필요
-updated: 2026-12-04
+verified: 기존 문서에 전체 실행일과 기기 환경이 함께 남아 있지 않음
+failed: 본문에 기록된 주의 사례 — 이슈 상태와 댓글을 확인하지 않고 요청을 다시 보내면 같은 작업을 두 번 처리함
+updated: 2026-12-31
 ---
 
 # 🤖 에이전트 인계 규약
