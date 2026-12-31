@@ -4,9 +4,11 @@ slug: monthly-routine
 category: routine
 effort: 10분
 needs: [없음]
-payoff: 매달 잊지 않는 8가지 + 밀린 일이 쌓이지 않는 구조
+payoff: 매달 확인할 집안일 8가지와 미완료 목록
 risk: 낮음
-updated: 2026-12-04
+verified: 기존 문서에 전체 실행일과 기기 환경이 함께 남아 있지 않음
+failed: 본문에 기록된 주의 사례 — 매월 1일에 못 한 일을 다음 달로 넘기면 한 달을 건너뜀
+updated: 2026-12-31
 ---
 
 # 🗓️ 월간 1일 리셋

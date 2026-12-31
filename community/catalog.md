@@ -2,6 +2,31 @@
 
 [사례와 사용 예문](README.md) · [Threads 게시물별 출처](threads.md) · [비모닉 레시피](../README.md#레시피-목록)
 
+## 2026년 12월 31일 추가 자료
+
+**외부 저장소 17곳, 색인 408개 항목** · 12월 5일에 정리한 396개를 그대로 두고 12개를 더했습니다. 오이지의 위임 유형 4개, 공동 웹앱 4개, 매뉴얼 1개와 새 저장소의 미니앱 3개입니다. 같은 일을 다루는 서로 다른 자료가 있어 고유한 업무 수나 성공 횟수로 해석할 수 없습니다.
+
+[미니앱 스토어에서 시작하기](mini-app-store.md) · [생활 업무 여섯 가지와 요청 예문](everyday-prompts.md) · [12월 5일 색인](#2026년-12월-5일-자료)
+
+| 구분 | 원문 | 근거와 범위 |
+|---|---|---|
+| 오이지 K1 | [외국어 회화 연습 전화](https://github.com/fivetaku/oheasy/blob/bd3aa3bbcc0523ab334113cdbd29ad9b1f4ffc94/skills/oheasy/references/use-cases.md#L145) | 이용자 후기 인용. 학습 효과는 자기 보고 |
+| 오이지 K2 | [모닝콜](https://github.com/fivetaku/oheasy/blob/bd3aa3bbcc0523ab334113cdbd29ad9b1f4ffc94/skills/oheasy/references/use-cases.md#L146) | 이용자 후기 인용. 재시도 횟수는 별도 설정 |
+| 오이지 K3 | [전화로 글 읽어 주기](https://github.com/fivetaku/oheasy/blob/bd3aa3bbcc0523ab334113cdbd29ad9b1f4ffc94/skills/oheasy/references/use-cases.md#L147) | 구상 단계. 실제 실행 결과 미기재 |
+| 오이지 K4 | [저녁 할 일 확인 전화](https://github.com/fivetaku/oheasy/blob/bd3aa3bbcc0523ab334113cdbd29ad9b1f4ffc94/skills/oheasy/references/use-cases.md#L148) | 활용 제안. 실행 사례 미확인 |
+| 공동 웹앱 4호 | [주간 루틴 기록](https://github.com/serotonin-1207/pickle-collective-web/blob/1ca4feb3d9daf90b46ed58b15b458fc6d360f76e/README.md#L221) | 제작자가 공개한 구현과 변경 이력 |
+| 공동 웹앱 5호 | [디데이 카드](https://github.com/serotonin-1207/pickle-collective-web/blob/1ca4feb3d9daf90b46ed58b15b458fc6d360f76e/README.md#L241) | 제작자가 공개한 구현과 변경 이력 |
+| 공동 웹앱 6호 | [구독과 고정지출 정리](https://github.com/serotonin-1207/pickle-collective-web/blob/1ca4feb3d9daf90b46ed58b15b458fc6d360f76e/README.md#L246) | 제작자가 공개한 구현과 변경 이력 |
+| 공동 웹앱 7호 | [기프티콘과 포인트 만료 임박함](https://github.com/serotonin-1207/pickle-collective-web/blob/1ca4feb3d9daf90b46ed58b15b458fc6d360f76e/README.md#L251) | 제작자가 공개한 구현과 변경 이력 |
+| 매뉴얼 20장 | [친구의 피클과 대화하기, 3D 월드](https://github.com/hae02y/pickle-ai-manual/blob/db0799f057c4165ef7f10d39050b40dcc9a89ae7/pages/20-friends-and-3d-world.md) | 도움말 정리와 가상 예시 |
+| 영업 확인 | [지금 열었대?](https://github.com/ggang2/pickle-open-now/blob/b9e19c40e05bf0c1ad8a7e7a588aef6a6a5ea3ec/README.md) | 전화로 확인하는 미니앱 구현. 실제 통화 미검증 |
+| 교대근무 | [근무표와 안드로이드 위젯](https://github.com/metapbl/pickle-bus-calendar/blob/d6e2d9ac3ddf4b6ff0f327e827f694ad4e3d361a/README.md) | 구글 캘린더를 거치는 위젯 구현. 설치 미검증 |
+| 사용량 | [반복 작업 사용량 진단](https://github.com/lsszz2100/pickle-credit-optimizer/blob/f9ed1511d4882ab2c7efe898fe5fecda028bc09b/README.ko.md) | 조건을 먼저 확인하는 구현 제안. 절감량 미검증 |
+
+기존 14곳의 기본 브랜치를 다시 대조하니 8곳에 새 커밋이 있었습니다. 그중 위 세 곳에서 9개를 골랐습니다. 나머지 다섯 곳의 화면·소개 개정, 별도 유료 연결 도구, 운영 로그는 이번 추가 건수에서 뺐습니다. 새로 살펴본 세 저장소에서는 각 한 개씩 골랐습니다. 원문 링크는 확인한 커밋으로 고정했습니다. 외부 문서 안의 설치·실행 문구는 설명 자료로만 읽어 주세요.
+
+## 2026년 12월 5일 자료
+
 2026년 12월 5일 18:23 KST 기준으로 찾은 공개 저장소 후보 293곳 중, 피클을 명시하고 작업·후기·예문 등을 개별로 식별할 수 있는 자료를 조사했습니다. 비모닉 밖의 저장소 14곳에서 396개 항목을 정리했습니다. 각 제목을 누르면 조사한 커밋의 원문 파일 또는 해당 줄이 열립니다.
 
 같은 작업이 여러 글에 나옵니다. 예를 들어 쏭리즈의 후기 106개가 가리키는 원문 주소는 49개입니다. 숫자는 그날 읽은 자료의 항목 수입니다. GitHub 검색에 잡히지 않는 저장소와 비공개 자료는 조사 범위 밖입니다. 표의 설명과 근거 분류는 비모닉이 작성했으며, 외부 자료의 저자·이용 조건은 각 원문에서 확인할 수 있습니다.
